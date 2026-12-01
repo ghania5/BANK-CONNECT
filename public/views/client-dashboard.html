@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITHMAR • إثمار — Espace Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #072a20;
+      --emerald-base: #0d4a38;
+      --emerald-light: #16654e;
+      --gold-primary: #d4af37;
+      --gold-light: #f7e7a9;
+      --sand-bg: #f8f6f0;
+      --white: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-sm: 0 2px 8px rgba(7, 42, 32, 0.06);
+      --shadow-md: 0 8px 24px rgba(7, 42, 32, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: var(--sand-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Motif Zellige en filigrane */
+    .zellige-bg {
+      background-color: var(--sand-bg);
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 2px, transparent 2px),
+        linear-gradient(to right, rgba(13, 74, 56, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 74, 56, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Barre supérieure & navigation */
+    .topbar {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-base) 100%);
+      color: var(--white);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--gold-primary);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle, var(--gold-primary) 0%, #997b1a 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: var(--emerald-dark);
+      font-weight: bold;
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+    .brand-titles h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--white);
+    }
+    .brand-titles .arabic-name {
+      font-family: 'Amiri', serif;
+      color: var(--gold-light);
+      font-size: 17px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--gold-primary);
+      color: var(--emerald-dark);
+    }
+    .user-chip {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-logout:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* Conteneur principal */
+    .container {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    /* Bannière de bienvenue */
+    .welcome-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      border-left: 6px solid var(--emerald-base);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .welcome-card h2 {
+      font-size: 22px;
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+    .total-balance-badge {
+      background: linear-gradient(135deg, var(--emerald-base), var(--emerald-dark));
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: 12px;
+      text-align: right;
+      border: 1px solid var(--gold-primary);
+    }
+    .total-balance-badge .label {
+      font-size: 12px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .total-balance-badge .amount {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: 'Cinzel', sans-serif;
+      color: #fff;
+    }
+
+    /* Grille des comptes bancaires (Cartes CIB / Dahabia) */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .bank-card {
+      height: 200px;
+      border-radius: 16px;
+      padding: 20px 24px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(7, 42, 32, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .bank-card.courant {
+      background: linear-gradient(135deg, #093729 0%, #061f17 100%);
+    }
+    .bank-card.epargne {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d1e33 100%);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-type {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .card-chip {
+      width: 40px;
+      height: 30px;
+      background: linear-gradient(135deg, #e5c066, #c59b27);
+      border-radius: 6px;
+      border: 1px solid #ffe79e;
+      position: relative;
+    }
+    .card-number {
+      font-family: 'Courier New', monospace;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      margin: 12px 0;
+    }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-holder {
+      font-size: 13px;
+      color: #e5e7eb;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .card-balance-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-light);
+      font-family: 'Cinzel', sans-serif;
+    }
+
+    /* Grille opérations & virement */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 900px) {
+      .action-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+    .panel-header {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--sand-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Formulaire virement */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald-base);
+      box-shadow: 0 0 0 3px rgba(13, 74, 56, 0.15);
+    }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald-base), var(--emerald-dark));
+      color: var(--white);
+      border: 1px solid var(--gold-primary);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover {
+      background: var(--emerald-light);
+    }
+
+    /* CARTES DU PARTAGE DE DÉPENSES */
+    .expense-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--gold-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge-exp {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-completed { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #fef9c3; color: #854d0e; }
+
+    /* Tableau des transactions */
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #f9fafb;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    .tx-credit {
+      color: var(--success);
+      font-weight: 700;
+    }
+    .tx-debit {
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .btn-receipt {
+      background: rgba(212, 175, 55, 0.15);
+      color: #8b6b10;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-receipt:hover {
+      background: var(--gold-primary);
+      color: var(--emerald-dark);
+    }
+
+    /* Modal Reçu officiel & Modales Partage */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(7, 42, 32, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .receipt-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 32px;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #d1d5db;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .receipt-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+    .receipt-stamp {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 4px 12px;
+      border: 2px solid var(--success);
+      color: var(--success);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .receipt-row .label { color: var(--text-muted); }
+    .receipt-row .val { font-weight: 600; color: var(--text-main); text-align: right; }
+    .receipt-amount-row {
+      background: var(--sand-bg);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 16px 0;
+      border: 1px solid #e5e7eb;
+    }
+    .receipt-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn-print {
+      flex: 1;
+      background: var(--emerald-base);
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-close-modal {
+      background: #e5e7eb;
+      color: #374151;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* RTL pour la langue arabe */
+    [dir="rtl"] {
+      font-family: 'Cairo', sans-serif;
+    }
+    [dir="rtl"] th, [dir="rtl"] td {
+      text-align: right;
+    }
+    [dir="rtl"] .total-balance-badge {
+      text-align: left;
+    }
+    [dir="rtl"] .welcome-card {
+      border-left: none;
+      border-right: 6px solid var(--emerald-base);
+    }
+  </style>
+</head>
+<body class="zellige-bg">
+
+  <!-- Barre de navigation supérieure -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-emblem">إ</div>
+      <div class="brand-titles">
+        <h1 data-i18n="app_title">ITHMAR</h1>
+        <div class="arabic-name">إثمار للصيرفة الرقمية</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="user-chip">
+        <span id="userName">Chargement...</span>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-i18n="btn_logout">Déconnexion</button>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container">
+    <!-- Message de bienvenue & Solde total -->
+    <div class="welcome-card">
+      <div>
+        <h2 id="welcomeGreeting">Bienvenue sur votre espace bancaire</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;" data-i18n="client_subtitle">
+          Gérez vos comptes et effectuez vos opérations en toute sécurité.
+        </p>
+      </div>
+      <div class="total-balance-badge">
+        <div class="label" data-i18n="total_patrimony">Patrimoine Global</div>
+        <div class="amount" id="totalBalance">0.00 DA</div>
+      </div>
+    </div>
+
+    <!-- Section Comptes (Cartes Dahabia / CIB) -->
+    <h3 class="section-title">
+      <span></span> <span data-i18n="my_accounts">Mes Comptes Bancaires</span>
+    </h3>
+    <div class="cards-grid" id="accountsGrid">
+      <!-- Les cartes bancaires sont injectées dynamiquement ici -->
+    </div>
+
+    <!-- SECTION PARTAGE DES DÉPENSES (NOUVEAU ET INTÉGRÉ) -->
+    <div style="margin-bottom: 36px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 class="section-title" style="margin-bottom: 0;">
+          <span></span> <span data-i18n="shared_expenses">Partage des Dépenses • تقاسم المصاريف</span>
+        </h3>
+        <button class="btn-submit" onclick="openCreateExpenseModal()" style="width: auto; padding: 10px 18px; margin-top: 0; display: inline-flex; align-items: center; gap: 8px;">
+          <span></span> <span data-i18n="btn_create_expense">Créer un partage</span>
+        </button>
+      </div>
+
+      <div class="cards-grid" id="expensesGrid" style="margin-bottom: 0;">
+        <!-- Injecté via l'API -->
+      </div>
+    </div>
+
+    <!-- Section Actions & Historique -->
+    <div class="action-grid">
+      <!-- Formulaire de virement -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span data-i18n="make_transfer">Effectuer un Virement</span>
+          <span></span>
+        </div>
+        <form id="transferForm" onsubmit="submitTransfer(event)">
+          <div class="form-group">
+            <label data-i18n="source_account">Compte émetteur</label>
+            <select id="sourceAccountSelect" class="form-control" required>
+              <option value="">Sélectionnez un compte...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="dest_account">Compte destinataire (N° ITHMAR)</label>
+            <input type="text" id="destAccountNumber" class="form-control" placeholder="ex: DZ0020010000000003" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="amount_da">Montant (DA)</label>
+            <input type="number" id="transferAmount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="motif">Motif / Description</label>
+            <input type="text" id="transferMotif" class="form-control" placeholder="ex: Facture, Remboursement...">
+          </div>
+          <div id="transferAlert" style="display: none; padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 12px;"></div>
+          <button type="submit" class="btn-submit" id="btnSubmitTransfer" data-i18n="btn_confirm_transfer">
+            Confirmer le Virement
+          </button>
+        </form>
+      </div>
+
+      <!-- Historique des opérations -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span data-i18n="recent_ops">Dernières Opérations</span>
+          <span></span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_date">Date</th>
+                <th data-i18n="th_ref">Référence</th>
+                <th data-i18n="th_desc">Description</th>
+                <th data-i18n="th_amount">Montant</th>
+                <th data-i18n="th_receipt">Reçu</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">
+                  Chargement des transactions...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal : Créer un partage de dépense -->
+  <div class="modal-overlay" id="modalCreateExpense">
+    <div class="receipt-box" style="max-width: 520px;">
+      <div class="receipt-header" style="border-bottom-style: solid;">
+        <div class="receipt-title">Nouveau partage de dépense</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">تقاسم مصاريف جديد</div>
+      </div>
+      <form id="formCreateExpense" onsubmit="submitCreateExpense(event)">
+        <div class="form-group">
+          <label>Titre de la dépense *</label>
+          <input type="text" id="expTitle" class="form-control" placeholder="ex: Dîner restaurant, Voyage Alger..." required>
+        </div>
+        <div class="form-group">
+          <label>Description (facultative)</label>
+          <input type="text" id="expDesc" class="form-control" placeholder="Détails du repas ou événement...">
+        </div>
+        <div class="form-group">
+          <label>Montant total (DA) *</label>
+          <input type="number" id="expTotal" min="1" step="0.01" class="form-control" placeholder="6000.00" required oninput="recalculateShares()">
+        </div>
+        <div class="form-group">
+          <label>Type de répartition *</label>
+          <select id="expDist" class="form-control" onchange="recalculateShares()">
+            <option value="equal">Répartition égale (équitable)</option>
+            <option value="custom">Répartition personnalisée</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Participants inscrits à inviter</label>
+          <div id="clientsChecklist" style="max-height: 140px; overflow-y: auto; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; background: #fafafa;">
+            <em>Chargement des clients...</em>
+          </div>
+        </div>
+        <div id="sharesSummary" style="background: var(--sand-bg); border-radius: 8px; padding: 10px; font-size: 13px; margin-bottom: 16px; border: 1px solid var(--border-color); color: var(--emerald-dark);">
+          Sélectionnez des participants et un montant pour calculer.
+        </div>
+        <div class="receipt-actions">
+          <button type="button" class="btn-close-modal" onclick="closeModal('modalCreateExpense')">Annuler</button>
+          <button type="submit" class="btn-print" style="background: var(--emerald-base);">Confirmer le partage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal : Détails d'une dépense et paiement -->
+  <div class="modal-overlay" id="modalExpenseDetails">
+    <div class="receipt-box" style="max-width: 540px;">
+      <div class="receipt-header" style="border-bottom-style: solid;">
+        <div class="receipt-title" id="expDetailTitle">Détails du partage</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="expDetailCreator"></div>
+      </div>
+      <div id="expDetailContent"></div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button class="btn-close-modal" onclick="closeModal('modalExpenseDetails')">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reçu Officiel -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="receipt-box" id="printableReceipt">
+      <div class="receipt-header">
+        <div class="receipt-title">ITHMAR • إثمار</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">REÇU OFFICIEL DE TRANSACTION</div>
+        <div class="receipt-stamp">✓ VALIDÉ & ENREGISTRÉ</div>
+      </div>
+      <div class="receipt-row">
+        <span class="label">N° de Reçu :</span>
+        <span class="val" id="recNum">-</span>
+      </div>
+      <div class="receipt-row">
+        <span class="label">Référence :</span>
+        <span class="val" id="recRef">-</span>
+      </div>
+      <div class="receipt-row">
+        <span class="label">Date :</span>
+        <span class="val" id="recDate">-</span>
+      </div>
+      <div class="receipt-row">
+        <span class="label">Compte Émetteur :</span>
+        <span class="val" id="recSrc">-</span>
+      </div>
+      <div class="receipt-row">
+        <span class="label">Destinataire :</span>
+        <span class="val" id="recDest">-</span>
+      </div>
+      <div class="receipt-row">
+        <span class="label">Motif :</span>
+        <span class="val" id="recMotif">-</span>
+      </div>
+      <div class="receipt-amount-row receipt-row">
+        <span class="label" style="font-weight: 700; color: var(--emerald-dark);">Montant transféré :</span>
+        <span class="val" id="recAmount" style="font-size: 18px; color: var(--emerald-dark); font-weight: 800;">- DA</span>
+      </div>
+      <div class="receipt-actions">
+        <button class="btn-print" onclick="window.print()">Imprimer / Télécharger</button>
+        <button class="btn-close-modal" onclick="closeReceiptModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dictionnaire trilingue (FR / AR / EN)
+    const translations = {
+      fr: {
+        app_title: "ITHMAR",
+        btn_logout: "Déconnexion",
+        client_subtitle: "Gérez vos comptes et effectuez vos opérations en toute sécurité.",
+        total_patrimony: "Patrimoine Global",
+        my_accounts: "Mes Comptes Bancaires",
+        shared_expenses: "Partage des Dépenses • تقاسم المصاريف",
+        btn_create_expense: "Créer un partage",
+        make_transfer: "Effectuer un Virement",
+        source_account: "Compte émetteur",
+        dest_account: "Compte destinataire (N° ITHMAR)",
+        amount_da: "Montant (DA)",
+        motif: "Motif / Description",
+        btn_confirm_transfer: "Confirmer le Virement",
+        recent_ops: "Dernières Opérations",
+        th_date: "Date",
+        th_ref: "Référence",
+        th_desc: "Description",
+        th_amount: "Montant",
+        th_receipt: "Reçu",
+        type_courant: "Compte Courant",
+        type_epargne: "Compte Épargne"
+      },
+      ar: {
+        app_title: "إثمار",
+        btn_logout: "تسجيل الخروج",
+        client_subtitle: "إدارة حساباتك وتنفيذ معاملاتك المالية بكل أمان.",
+        total_patrimony: "إجمالي الرصيد",
+        my_accounts: "حساباتي المصرفية",
+        shared_expenses: "تقاسم المصاريف",
+        btn_create_expense: "إنشاء تقاسم",
+        make_transfer: "إجراء تحويل مصرفي",
+        source_account: "الحساب المُرْسِل",
+        dest_account: "حساب المستفيد (رقم إثمار)",
+        amount_da: "المبلغ (د.ج)",
+        motif: "الغرض / البيان",
+        btn_confirm_transfer: "تأكيد التحويل",
+        recent_ops: "العمليات الأخيرة",
+        th_date: "التاريخ",
+        th_ref: "المرجع",
+        th_desc: "البيان",
+        th_amount: "المبلغ",
+        th_receipt: "وصل",
+        type_courant: "حساب جاري",
+        type_epargne: "حساب توفير"
+      },
+      en: {
+        app_title: "ITHMAR",
+        btn_logout: "Sign Out",
+        client_subtitle: "Manage your accounts and execute financial transactions securely.",
+        total_patrimony: "Total Balance",
+        my_accounts: "My Bank Accounts",
+        shared_expenses: "Expense Sharing",
+        btn_create_expense: "Create a Split",
+        make_transfer: "Make a Transfer",
+        source_account: "Source Account",
+        dest_account: "Beneficiary Account Number",
+        amount_da: "Amount (DZD)",
+        motif: "Description",
+        btn_confirm_transfer: "Confirm Transfer",
+        recent_ops: "Recent Operations",
+        th_date: "Date",
+        th_ref: "Reference",
+        th_desc: "Description",
+        th_amount: "Amount",
+        th_receipt: "Receipt",
+        type_courant: "Checking Account",
+        type_epargne: "Savings Account"
+      }
+    };
+
+    let currentLang = 'fr';
+    let clientAccounts = [];
+    let allRegisteredClients = [];
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang || (lang === 'ar' && btn.textContent.includes('عربي')));
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    // Chargement initial des données client
+    async function loadClientData() {
+      try {
+        const res = await fetch('/api/client/dashboard');
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/views/auth.html';
+          return;
+        }
+
+        const data = await res.json();
+        if (!data.success) {
+          console.warn('Dashboard notice:', data.message);
+          return;
+        }
+
+        // 1. Profil
+        const fullName = `${data.client.first_name} ${data.client.last_name}`;
+        document.getElementById('userName').textContent = fullName;
+        document.getElementById('welcomeGreeting').textContent = `${currentLang === 'ar' ? 'مرحبًا بك، ' : 'Bienvenue, '} ${fullName}`;
+        document.getElementById('totalBalance').textContent = `${parseFloat(data.totalBalance).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} DA`;
+
+        // 2. Cartes bancaires
+        clientAccounts = data.accounts || [];
+        renderAccounts(clientAccounts, fullName);
+
+        // 3. Transactions récentes
+        renderTransactions(data.transactions || [], clientAccounts);
+
+        // 4. Charger les partages de dépenses
+        loadExpenses();
+
+      } catch (err) {
+        console.error('Erreur chargement client :', err);
+      }
+    }
+
+    function renderAccounts(accounts, holderName) {
+      const grid = document.getElementById('accountsGrid');
+      const select = document.getElementById('sourceAccountSelect');
+      grid.innerHTML = '';
+      select.innerHTML = '<option value="">Sélectionnez un compte...</option>';
+
+      if (accounts.length === 0) {
+        grid.innerHTML = '<p style="color: var(--text-muted);">Aucun compte actif trouvé.</p>';
+        return;
+      }
+
+      accounts.forEach(acc => {
+        const opt = document.createElement('option');
+        opt.value = acc.id;
+        opt.textContent = `${acc.account_type === 'courant' ? 'Courant' : 'Épargne'} - ${acc.account_number} (${parseFloat(acc.balance).toLocaleString('fr-FR')} DA)`;
+        select.appendChild(opt);
+
+        const card = document.createElement('div');
+        card.className = `bank-card ${acc.account_type}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-type">${acc.account_type === 'courant' ? 'Compte Courant' : 'Compte Épargne'}</span>
+            <div class="card-chip"></div>
+          </div>
+          <div class="card-number">${acc.account_number.replace(/(\d{4})/g, '$1 ').trim()}</div>
+          <div class="card-bottom">
+            <div class="card-holder">${holderName}</div>
+            <div class="card-balance-val">${parseFloat(acc.balance).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} DA</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderTransactions(transactions, accounts) {
+      const tbody = document.getElementById('txTableBody');
+      tbody.innerHTML = '';
+
+      if (transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">Aucune transaction enregistrée.</td></tr>';
+        return;
+      }
+
+      const myAccountIds = accounts.map(a => a.id);
+
+      transactions.forEach(tx => {
+        const isDebit = myAccountIds.includes(tx.source_account_id);
+        const amountClass = isDebit ? 'tx-debit' : 'tx-credit';
+        const sign = isDebit ? '-' : '+';
+        const dateStr = new Date(tx.created_at).toLocaleDateString('fr-FR', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${dateStr}</td>
+          <td><code style="font-size: 11px; background: #e5e7eb; padding: 2px 6px; border-radius: 4px;">${tx.reference}</code></td>
+          <td>${tx.description || 'Opération'}</td>
+          <td class="${amountClass}">${sign} ${parseFloat(tx.amount).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} DA</td>
+          <td>
+            <button class="btn-receipt" onclick="viewReceipt('${tx.reference}')">📄 Reçu</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // --- FONCTIONNALITÉ DU PARTAGE DES DÉPENSES ---
+    async function openCreateExpenseModal() {
+      document.getElementById('modalCreateExpense').classList.add('active');
+      const checklist = document.getElementById('clientsChecklist');
+      try {
+        const res = await fetch('/api/expenses/clients');
+        const data = await res.json();
+        allRegisteredClients = data.clients || [];
+
+        if (allRegisteredClients.length === 0) {
+          checklist.innerHTML = '<em>Aucun autre client disponible pour invitation.</em>';
+          return;
+        }
+
+        checklist.innerHTML = allRegisteredClients.map(c => `
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px;">
+              <input type="checkbox" class="cb-exp-client" value="${c.id}" onchange="recalculateShares()">
+              ${c.first_name} ${c.last_name}
+            </label>
+            <input type="number" step="0.01" min="0" placeholder="DA" class="inp-custom-share" id="customShare-${c.id}" style="display: none; width: 80px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 12px;" oninput="recalculateShares()">
+          </div>
+        `).join('');
+        recalculateShares();
+      } catch (err) {
+        checklist.innerHTML = '<span style="color:red;">Erreur de chargement des clients.</span>';
+      }
+    }
+
+    function recalculateShares() {
+      const total = parseFloat(document.getElementById('expTotal').value) || 0;
+      const dist = document.getElementById('expDist').value;
+      const checked = Array.from(document.querySelectorAll('.cb-exp-client:checked'));
+      const count = checked.length + 1; // Créateur + Invités
+
+      checked.forEach(cb => {
+        const inp = document.getElementById(`customShare-${cb.value}`);
+        if (inp) inp.style.display = (dist === 'custom') ? 'block' : 'none';
+      });
+
+      const summary = document.getElementById('sharesSummary');
+      if (total <= 0) {
+        summary.innerHTML = "Saisissez un montant total valide.";
+        return;
+      }
+
+      if (dist === 'equal') {
+        const share = (total / count).toFixed(2);
+        summary.innerHTML = `<strong>${count} participants</strong> (vous inclus) : <strong style="color: var(--emerald-base);">${share} DA</strong> par personne.`;
+      } else {
+        let sumCustom = 0;
+        checked.forEach(cb => {
+          sumCustom += parseFloat(document.getElementById(`customShare-${cb.value}`).value) || 0;
+        });
+        const remaining = (total - sumCustom).toFixed(2);
+        summary.innerHTML = `Total invités : <strong>${sumCustom.toFixed(2)} DA</strong> | Votre part restante : <strong style="color: var(--emerald-base);">${remaining} DA</strong>`;
+      }
+    }
+
+    async function submitCreateExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('expTitle').value.trim();
+      const description = document.getElementById('expDesc').value.trim();
+      const total_amount = parseFloat(document.getElementById('expTotal').value);
+      const distribution_type = document.getElementById('expDist').value;
+      const checked = Array.from(document.querySelectorAll('.cb-exp-client:checked'));
+
+      if (checked.length === 0) {
+        alert('Veuillez cocher au moins un invité pour partager cette dépense.');
+        return;
+      }
+
+      const participants = checked.map(cb => ({
+        client_id: parseInt(cb.value),
+        amount_due: distribution_type === 'equal' 
+          ? (total_amount / (checked.length + 1))
+          : (parseFloat(document.getElementById(`customShare-${cb.value}`).value) || 0)
+      }));
+
+      try {
+        const res = await fetch('/api/expenses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, description, total_amount, distribution_type, participants })
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Erreur');
+
+        alert('Partage créé avec succès !');
+        closeModal('modalCreateExpense');
+        document.getElementById('formCreateExpense').reset();
+        loadExpenses();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function loadExpenses() {
+      const grid = document.getElementById('expensesGrid');
+      grid.innerHTML = '<p style="color: var(--text-muted);">Chargement des partages...</p>';
+
+      try {
+        const res = await fetch('/api/expenses');
+        const data = await res.json();
+        const expenses = data.expenses || [];
+
+        if (expenses.length === 0) {
+          grid.innerHTML = '<div style="background: white; border: 1px dashed var(--border-color); border-radius: 12px; padding: 24px; text-align: center; color: var(--text-muted); grid-column: 1/-1;">Aucun partage en cours. Cliquez sur "+ Créer un partage" pour débuter.</div>';
+          return;
+        }
+
+        grid.innerHTML = expenses.map(exp => {
+          const isDone = exp.status === 'completed';
+          return `
+            <div class="expense-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                  <h4 style="color: var(--emerald-dark); font-size: 16px;">${exp.title}</h4>
+                  <span class="badge-exp ${isDone ? 'badge-completed' : 'badge-pending'}">
+                    ${isDone ? 'Terminé' : 'En attente'}
+                  </span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">${exp.description || 'Dépense commune ITHMAR'}</p>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 14px;">
+                  <span>Total : <strong style="color: var(--emerald-base);">${Number(exp.total_amount).toLocaleString()} DA</strong></span>
+                  <span style="color: var(--text-muted); font-size: 12px;">Par ${exp.creator_name}</span>
+                </div>
+              </div>
+              <button class="btn-receipt" onclick="viewExpenseDetails(${exp.id})" style="width: 100%; padding: 8px; text-align: center;">
+                Consulter les parts & Régler ➔
+              </button>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = '<span style="color:red;">Erreur de chargement des dépenses.</span>';
+      }
+    }
+
+    async function viewExpenseDetails(id) {
+      document.getElementById('modalExpenseDetails').classList.add('active');
+      const content = document.getElementById('expDetailContent');
+      content.innerHTML = '<p>Chargement des détails...</p>';
+
+      try {
+        const res = await fetch(`/api/expenses/${id}`);
+        const data = await res.json();
+        const exp = data.expense;
+        const members = data.members || [];
+        const myMember = members.find(m => m.is_current_user);
+
+        document.getElementById('expDetailTitle').innerText = exp.title;
+        document.getElementById('expDetailCreator').innerText = `Montant global : ${Number(exp.total_amount).toLocaleString()} DA • Créé par ${exp.creator_name}`;
+
+        let html = `
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0;">
+            <thead>
+              <tr style="background: var(--sand-bg); border-bottom: 2px solid var(--border-color);">
+                <th style="padding: 8px;">Participant</th>
+                <th style="padding: 8px;">Dû (DA)</th>
+                <th style="padding: 8px;">Payé (DA)</th>
+                <th style="padding: 8px;">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${members.map(m => `
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 8px;">${m.client_name} ${m.is_current_user ? '<strong>(Vous)</strong>' : ''}</td>
+                  <td style="padding: 8px; font-weight: 700;">${Number(m.amount_due).toFixed(2)}</td>
+                  <td style="padding: 8px; color: var(--success);">${Number(m.amount_paid).toFixed(2)}</td>
+                  <td style="padding: 8px;">
+                    <span class="badge-exp ${m.payment_status === 'paid' ? 'badge-completed' : 'badge-pending'}">
+                      ${m.payment_status === 'paid' ? 'Payé' : 'En attente'}
+                    </span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        if (myMember && myMember.payment_status !== 'paid' && parseFloat(myMember.amount_due) > parseFloat(myMember.amount_paid)) {
+          const remaining = (parseFloat(myMember.amount_due) - parseFloat(myMember.amount_paid)).toFixed(2);
+          html += `
+            <div style="background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 8px; padding: 14px; text-align: center; margin-top: 10px;">
+              <p style="margin-bottom: 8px; font-weight: 700; color: var(--emerald-dark);">Votre part restante : ${remaining} DA</p>
+              <button onclick="executePayment(${exp.id})" class="btn-print" style="width: auto; padding: 10px 24px; background: var(--emerald-base);">
+                💳 Payer ma part (${remaining} DA)
+              </button>
+            </div>
+          `;
+        }
+
+        content.innerHTML = html;
+      } catch (err) {
+        content.innerHTML = '<span style="color:red;">Erreur de chargement.</span>';
+      }
+    }
+
+    async function executePayment(expenseId) {
+      if (!confirm("Confirmez-vous le débit de votre compte pour payer votre part ?")) return;
+
+      try {
+        const res = await fetch(`/api/expenses/${expenseId}/pay`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || 'Paiement non effectué');
+
+        alert(`✓ Succès : Paiement de votre part validé (Réf: ${result.reference}) !`);
+        viewExpenseDetails(expenseId);
+        loadExpenses();
+        loadClientData();
+      } catch (err) {
+        alert('Erreur : ' + err.message);
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    // Soumission du formulaire de virement
+    async function submitTransfer(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('transferAlert');
+      const btn = document.getElementById('btnSubmitTransfer');
+
+      const sourceAccountId = document.getElementById('sourceAccountSelect').value;
+      const destinationAccountNumber = document.getElementById('destAccountNumber').value.trim();
+      const amount = document.getElementById('transferAmount').value;
+      const description = document.getElementById('transferMotif').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Traitement en cours...';
+      alertBox.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/client/transfer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sourceAccountId, destinationAccountNumber, amount, description })
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          alertBox.style.display = 'block';
+          alertBox.style.background = '#d1fae5';
+          alertBox.style.color = '#065f46';
+          alertBox.textContent = `✓ Virement de ${parseFloat(result.amount).toLocaleString('fr-FR')} DA vers ${result.recipientName} validé !`;
+
+          document.getElementById('transferForm').reset();
+          setTimeout(() => { loadClientData(); }, 1200);
+          viewReceipt(result.reference);
+        } else {
+          alertBox.style.display = 'block';
+          alertBox.style.background = '#fee2e2';
+          alertBox.style.color = '#991b1b';
+          alertBox.textContent = result.message || 'Erreur lors du virement.';
+        }
+      } catch (err) {
+        alertBox.style.display = 'block';
+        alertBox.style.background = '#fee2e2';
+        alertBox.style.color = '#991b1b';
+        alertBox.textContent = 'Erreur réseau de communication avec le serveur.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = translations[currentLang].btn_confirm_transfer;
+      }
+    }
+
+    // Affichage du reçu
+    async function viewReceipt(reference) {
+      try {
+        const res = await fetch(`/api/client/receipt/${reference}`);
+        const data = await res.json();
+        if (data.success && data.receipt) {
+          const r = data.receipt;
+          document.getElementById('recNum').textContent = r.receiptNumber || '-';
+          document.getElementById('recRef').textContent = r.reference || '-';
+          document.getElementById('recDate').textContent = new Date(r.date || r.generatedAt).toLocaleString('fr-FR');
+          document.getElementById('recSrc').textContent = r.sourceAccount || '-';
+          document.getElementById('recDest').textContent = `${r.recipientName || ''} (${r.destinationAccount || ''})`;
+          document.getElementById('recMotif').textContent = r.motif || '-';
+          document.getElementById('recAmount').textContent = `${parseFloat(r.amount).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} DA`;
+
+          document.getElementById('receiptModal').classList.add('active');
+        } else {
+          alert('Reçu non disponible pour cette opération.');
+        }
+      } catch (err) {
+        console.error('Erreur reçu :', err);
+      }
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.remove('active');
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/views/auth.html';
+    }
+
+    // Lancement au chargement
+    window.onload = loadClientData;
+  </script>
+</body>
+</html>

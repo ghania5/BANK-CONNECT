@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITHMAR • إثمار — Portail d'Administration</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .tabs-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-delicate);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--emerald-main);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(9, 63, 44, 0.25);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 768px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    .badge-deposit {
+      background: #ecfdf5;
+      color: #047857;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .badge-withdrawal {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .badge-transfer {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Royale ITHMAR -->
+  <header class="portal-header">
+    <div class="portal-brand">
+      <div style="width: 38px; height: 38px;">
+        <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
+          <polygon points="50,2 62,38 98,50 62,62 50,98 38,62 2,50 38,38" fill="#ecd37a"/>
+          <polygon points="50,16 58,42 84,50 58,58 50,84 42,58 16,50 42,42" fill="#052a1d"/>
+          <circle cx="50" cy="50" r="8" fill="#ecd37a"/>
+        </svg>
+      </div>
+      <div class="portal-brand-text">
+        <div class="arabic">إِثْمَار</div>
+        <div class="latin">ITHMAR</div>
+        <div class="sub">Portail d'Administration Générale</div>
+      </div>
+    </div>
+
+    <div class="portal-actions">
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+      </div>
+      <button class="btn-logout" onclick="logout()" data-i18n="btn_logout">Déconnexion</button>
+    </div>
+  </header>
+
+  <div class="portal-container">
+    
+    <div class="page-intro">
+      <h2 data-i18n="admin_title">Supervision & Gouvernance ITHMAR</h2>
+      <p data-i18n="admin_subtitle">Indicateurs d'activité en temps réel, gestion du personnel et journal d'audit.</p>
+    </div>
+
+    <!-- Grille des statistiques dorées -->
+    <div class="stats-grid">
+      <div class="stat-card-zellij">
+        <div class="stat-label" data-i18n="clients_stat">Clients inscrits</div>
+        <div class="stat-number" id="statClients">-</div>
+      </div>
+      <div class="stat-card-zellij">
+        <div class="stat-label" data-i18n="employees_stat">Conseillers & Employés</div>
+        <div class="stat-number" id="statEmployees">-</div>
+      </div>
+      <div class="stat-card-zellij">
+        <div class="stat-label" data-i18n="accounts_stat">Comptes bancaires</div>
+        <div class="stat-number" id="statAccounts">-</div>
+      </div>
+      <div class="stat-card-zellij">
+        <div class="stat-label" data-i18n="tx_stat">Transactions exécutées</div>
+        <div class="stat-number" id="statTransactions">-</div>
+      </div>
+      <div class="stat-card-zellij" style="grid-column: span 2;">
+        <div class="stat-label" data-i18n="deposits_stat">Volume total des dépôts</div>
+        <div class="stat-number" id="statDeposits" style="color: var(--gold-deep);">-</div>
+      </div>
+    </div>
+
+    <!-- Barre d'onglets Admin -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchAdminTab('tab-users', this)">Registre des Utilisateurs</button>
+      <button class="tab-btn" onclick="switchAdminTab('tab-employees', this)"> Gestion des Employés</button>
+      <button class="tab-btn" onclick="switchAdminTab('tab-audit', this)">Journal d'Audit des Transactions</button>
+    </div>
+
+    <div id="adminAlert" class="alert-message"></div>
+
+    <!-- ONGLET 1 : UTILISATEURS & STATUTS -->
+    <div id="tab-users" class="management-card">
+      <h3 class="management-card-title">Comptes Utilisateurs & Contrôle d'Accès</h3>
+      <div class="table-responsive">
+        <table class="zellij-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom & Prénom</th>
+              <th>Adresse e-mail</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="6" style="text-align:center;">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ONGLET 2 : GESTION DES EMPLOYÉS -->
+    <div id="tab-employees" class="management-card" style="display: none;">
+      <h3 class="management-card-title">Recruter un Conseiller Bancaire</h3>
+      <form id="createEmployeeForm" onsubmit="handleCreateEmployee(event)" style="margin-bottom: 32px; padding: 20px; background: #faf9f5; border-radius: 14px; border: 1px solid var(--border-gold);">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" id="empFirstName" required placeholder="Ex: Nadia">
+          </div>
+          <div class="form-group">
+            <label>Nom de famille *</label>
+            <input type="text" id="empLastName" required placeholder="Ex: Mansouri">
+          </div>
+          <div class="form-group">
+            <label>Adresse e-mail professionnelle *</label>
+            <input type="email" id="empEmail" required placeholder="nadia.mansouri@ithmar.dz">
+          </div>
+          <div class="form-group">
+            <label>Poste / Fonction</label>
+            <input type="text" id="empPosition" placeholder="Chargée de clientèle senior">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-zellij" style="max-width: 280px;">Enregistrer le Conseiller</button>
+      </form>
+
+      <h3 class="management-card-title">Liste du Personnel Bancaire ITHMAR</h3>
+      <div class="table-responsive">
+        <table class="zellij-table">
+          <thead>
+            <tr>
+              <th>Matricule</th>
+              <th>Nom & Prénom</th>
+              <th>Email</th>
+              <th>Poste</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="employeesTableBody">
+            <tr><td colspan="5" style="text-align:center;">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ONGLET 3 : JOURNAL D'AUDIT DES TRANSACTIONS -->
+    <div id="tab-audit" class="management-card" style="display: none;">
+      <h3 class="management-card-title">Journal d'Audit Global de Toutes les Opérations</h3>
+      <div class="table-responsive">
+        <table class="zellij-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Date & Heure</th>
+              <th>Type</th>
+              <th>Montant</th>
+              <th>Compte Source</th>
+              <th>Compte Dest.</th>
+              <th>Opérateur</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTableBody">
+            <tr><td colspan="7" style="text-align:center;">Chargement des transactions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script>
+    function showAlert(msg, isSuccess = false) {
+      const box = document.getElementById('adminAlert');
+      box.textContent = msg;
+      box.className = isSuccess ? 'alert-message alert-success' : 'alert-message alert-error';
+      box.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-users').style.display = 'none';
+      document.getElementById('tab-employees').style.display = 'none';
+      document.getElementById('tab-audit').style.display = 'none';
+      document.getElementById(tabId).style.display = 'block';
+
+      if (tabId === 'tab-employees') loadEmployees();
+      if (tabId === 'tab-audit') loadTransactions();
+    }
+
+    async function initDashboard() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (!data.success || data.user.role !== 'admin') {
+          window.location.href = '/';
+          return;
+        }
+        loadStats();
+        loadUsers();
+      } catch (err) {
+        window.location.href = '/';
+      }
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/admin/stats');
+        const data = await res.json();
+        if (data.success) {
+          const s = data.stats;
+          document.getElementById('statClients').textContent = s.totalClients;
+          document.getElementById('statEmployees').textContent = s.totalEmployees;
+          document.getElementById('statAccounts').textContent = s.totalAccounts;
+          document.getElementById('statTransactions').textContent = s.totalTransactions;
+          const curr = t('currency');
+          document.getElementById('statDeposits').textContent = Number(s.totalDeposits).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' ' + curr;
+        }
+      } catch (err) {
+        console.error('Erreur stats :', err);
+      }
+    }
+
+    async function loadUsers() {
+      try {
+        const res = await fetch('/api/admin/users');
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('usersTableBody');
+          tbody.innerHTML = '';
+          data.users.forEach(u => {
+            const tr = document.createElement('tr');
+            const isMe = (u.role === 'admin');
+            tr.innerHTML = `
+              <td><strong>#${u.id}</strong></td>
+              <td>${u.name}</td>
+              <td>${u.email}</td>
+              <td><span class="badge-role">${u.role.toUpperCase()}</span></td>
+              <td><span class="${u.isActive ? 'badge-active' : 'badge-suspended'}">${u.isActive ? 'Actif' : 'Suspendu'}</span></td>
+              <td>
+                ${isMe ? '<span style="color:#8e6d15; font-size:12px; font-weight:600;">(Votre compte)</span>' : `
+                  <button class="${u.isActive ? 'btn-toggle-suspend' : 'btn-toggle-activate'}" onclick="toggleStatus(${u.id})">
+                    ${u.isActive ? 'Suspendre' : 'Activer'}
+                  </button>
+                `}
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        console.error('Erreur users :', err);
+      }
+    }
+
+    async function loadEmployees() {
+      try {
+        const res = await fetch('/api/admin/employees');
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('employeesTableBody');
+          tbody.innerHTML = '';
+          if (data.employees.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Aucun conseiller enregistré.</td></tr>';
+            return;
+          }
+          data.employees.forEach(e => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><code style="background:#f1eee5; padding:3px 6px; border-radius:4px; font-weight:700;">${e.employee_code}</code></td>
+              <td><strong>${e.first_name} ${e.last_name}</strong></td>
+              <td>${e.email}</td>
+              <td>${e.position}</td>
+              <td><span class="${e.is_active ? 'badge-active' : 'badge-suspended'}">${e.is_active ? 'Actif' : 'Suspendu'}</span></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        console.error('Erreur employés :', err);
+      }
+    }
+
+    async function handleCreateEmployee(e) {
+      e.preventDefault();
+      const payload = {
+        firstName: document.getElementById('empFirstName').value.trim(),
+        lastName: document.getElementById('empLastName').value.trim(),
+        email: document.getElementById('empEmail').value.trim(),
+        position: document.getElementById('empPosition').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/admin/employees', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert(data.message, true);
+          document.getElementById('createEmployeeForm').reset();
+          loadEmployees();
+          loadStats();
+        } else {
+          showAlert(data.message, false);
+        }
+      } catch (err) {
+        showAlert('Erreur lors de la création de l\'employé.', false);
+      }
+    }
+
+    async function loadTransactions() {
+      try {
+        const res = await fetch('/api/admin/transactions');
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('transactionsTableBody');
+          tbody.innerHTML = '';
+          if (data.transactions.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Aucune transaction enregistrée.</td></tr>';
+            return;
+          }
+          data.transactions.forEach(t => {
+            const tr = document.createElement('tr');
+            let badgeClass = 'badge-deposit';
+            let labelType = 'DÉPÔT';
+            if (t.type === 'withdrawal') { badgeClass = 'badge-withdrawal'; labelType = 'RETRAIT'; }
+            if (t.type === 'transfer') { badgeClass = 'badge-transfer'; labelType = 'VIREMENT'; }
+
+            const dateStr = new Date(t.created_at).toLocaleString('fr-FR');
+            tr.innerHTML = `
+              <td><code style="font-weight:700;">${t.reference}</code></td>
+              <td><small>${dateStr}</small></td>
+              <td><span class="${badgeClass}">${labelType}</span></td>
+              <td><strong>${Number(t.amount).toLocaleString('fr-FR', {minimumFractionDigits: 2})} DA</strong></td>
+              <td>${t.source_account || '—'}</td>
+              <td>${t.dest_account || '—'}</td>
+              <td><small style="color:#64748b;">${t.operator_email}</small></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        console.error('Erreur journal transactions :', err);
+      }
+    }
+
+    async function toggleStatus(userId) {
+      if (!confirm('Confirmez-vous le changement de statut ?')) return;
+      try {
+        const res = await fetch('/api/admin/users/' + userId + '/status', { method: 'PATCH' });
+        const data = await res.json();
+        if (data.success) {
+          loadUsers();
+          loadStats();
+        } else {
+          alert(data.message || 'Erreur');
+        }
+      } catch (err) {
+        alert('Erreur réseau.');
+      }
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    }
+
+    window.onload = initDashboard;
+  </script>
+</body>
+</html>

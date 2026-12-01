@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إِثْمَار • ITHMAR — Banque Numérique Algérienne</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      
+      <!-- Sélecteur de langue -->
+      <div class="auth-top-bar">
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+        </div>
+      </div>
+
+      <!-- Emblème & Rosace Zellij Algérienne -->
+      <div class="brand-identity">
+        <div class="zellij-rosette">
+          <svg viewBox="0 0 100 100">
+            <polygon points="50,2 62,38 98,50 62,62 50,98 38,62 2,50 38,38" fill="url(#goldGradient)" stroke="#8e6d15" stroke-width="1.5"/>
+            <polygon points="50,16 58,42 84,50 58,58 50,84 42,58 16,50 42,42" fill="#093f2c" stroke="#ecd37a" stroke-width="1"/>
+            <circle cx="50" cy="50" r="10" fill="url(#goldGradient)"/>
+            <circle cx="50" cy="50" r="4" fill="#052a1d"/>
+            <defs>
+              <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7e29c"/>
+                <stop offset="50%" stop-color="#c59b27"/>
+                <stop offset="100%" stop-color="#8e6d15"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="brand-arabic-title">إِثْمَار</div>
+        <div class="brand-latin-title">ITHMAR</div>
+        <div class="brand-motto" data-i18n="brand_motto">Banque Numérique Algérienne</div>
+      </div>
+
+      <div id="alertBox" class="alert-message"></div>
+
+      <!-- Formulaire de connexion -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email" data-i18n="login_email">Adresse e-mail</label>
+          <input type="email" id="email" placeholder="nom@ithmar.dz" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-i18n="login_password">Mot de passe</label>
+          <div style="position: relative;">
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" style="padding-right: 44px;">
+            <button type="button" onclick="togglePasswordVisibility()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px;" id="togglePasswordIcon" title="Afficher/Masquer">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary-zellij">
+          <span data-i18n="login_btn">Accéder à mon espace sécurisé</span>
+        </button>
+      </form>
+
+      <!-- Comptes de test avec le domaine @ithmar.dz -->
+      <div class="test-accounts-section">
+        <p class="test-accounts-title" data-i18n="test_accounts">Accès rapides de démonstration :</p>
+        <div class="chips-row">
+          <button type="button" class="chip-btn" onclick="fillLogin('admin@ithmar.dz')" data-i18n="admin">Admin</button>
+          <button type="button" class="chip-btn" onclick="fillLogin('employe@ithmar.dz')" data-i18n="employee">Employé</button>
+          <button type="button" class="chip-btn" onclick="fillLogin('client@ithmar.dz')" data-i18n="client">Client</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

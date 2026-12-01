@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITHMAR • إثمار — Espace Conseiller & Guichet</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .tabs-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-delicate);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--emerald-main);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(9, 63, 44, 0.25);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 768px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    .operation-box {
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 24px;
+      background: #faf9f5;
+    }
+    .operation-box h4 {
+      color: var(--emerald-deep);
+      font-size: 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-role {
+      background: rgba(212, 168, 83, 0.2);
+      color: #8c6817;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-active {
+      background: rgba(13, 148, 102, 0.15);
+      color: #046a48;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-suspended {
+      background: rgba(220, 38, 38, 0.15);
+      color: #dc2626;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 40 40" width="30" height="30">
+          <polygon points="20,2 26,14 38,20 26,26 20,38 14,26 2,20 14,14" fill="#04271B" stroke="#D4A853" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="5" fill="#D4A853"/>
+        </svg>
+      </div>
+      <div>
+        <span class="nav-title">ITHMAR</span>
+        <span class="nav-arabic">إثمار</span>
+      </div>
+      <span class="badge-role" style="margin-left: 12px;">Espace Employé • فضاء الموظف</span>
+    </div>
+
+    <div class="nav-user">
+      <span class="nav-user-name">Conseiller ITHMAR</span>
+      <button onclick="logout()" class="btn-logout">Déconnexion</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-content">
+    <div class="dashboard-header">
+      <h2 style="color: var(--emerald-deep); font-size: 24px; font-weight: 800;">Guichet & Gestion de la Clientèle</h2>
+      <p style="color: var(--text-muted); font-size: 14px;">Effectuez les opérations de caisse en temps réel et gérez les comptes bancaires.</p>
+    </div>
+
+    <!-- Onglets de navigation employé -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab('tab-guichet', this)">Opérations Guichet (Dépôt / Retrait)</button>
+      <button class="tab-btn" onclick="switchTab('tab-new-client', this)">Nouveau Client & Compte</button>
+      <button class="tab-btn" onclick="switchTab('tab-clients-list', this)">Registre des Comptes</button>
+    </div>
+
+    <!-- Message d'alerte / succès -->
+    <div id="operationAlert" style="display: none; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; font-size: 14px;"></div>
+
+    <!-- 1. ONGLET GUICHET (Dépôt / Retrait) -->
+    <section id="tab-guichet" class="form-grid-2">
+      <!-- Dépôt d'espèces -->
+      <div class="operation-box">
+        <h4>
+          <span style="font-size: 20px;"></span>
+          Dépôt d'Espèces (Crédit Compte)
+        </h4>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Versement d'argent liquide sur le compte d'un client.</p>
+        <form id="depositForm" onsubmit="handleDeposit(event)">
+          <div class="form-group">
+            <label class="form-label">Numéro de compte destinataire</label>
+            <input type="text" id="depAccount" class="form-input" placeholder="ex: DZ002001..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Montant à verser (DA)</label>
+            <input type="number" id="depAmount" class="form-input" placeholder="ex: 10000" min="100" step="100" required>
+          </div>
+          <button type="submit" class="btn-submit" style="background: var(--emerald-main); color: white; width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+            Valider le Dépôt (DA)
+          </button>
+        </form>
+      </div>
+
+      <!-- Retrait d'espèces -->
+      <div class="operation-box">
+        <h4>
+          <span style="font-size: 20px;"></span>
+          Retrait d'Espèces (Débit Compte)
+        </h4>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Débit du compte client après vérification du solde.</p>
+        <form id="withdrawForm" onsubmit="handleWithdraw(event)">
+          <div class="form-group">
+            <label class="form-label">Numéro de compte source</label>
+            <input type="text" id="withAccount" class="form-input" placeholder="ex: DZ002001..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Montant à retirer (DA)</label>
+            <input type="number" id="withAmount" class="form-input" placeholder="ex: 5000" min="100" step="100" required>
+          </div>
+          <button type="submit" class="btn-submit" style="background: #991b1b; color: white; width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+            Valider le Retrait (DA)
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. ONGLET NOUVEAU CLIENT -->
+    <section id="tab-new-client" class="operation-box" style="display: none;">
+      <h4>
+        <span style="font-size: 20px;">👤</span>
+        Ouverture de Compte Client ITHMAR
+      </h4>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">
+        Créez l'accès bancaire du client et générez son compte courant avec son premier versement.
+      </p>
+      <form id="createClientForm" onsubmit="handleCreateClient(event)">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Prénom</label>
+            <input type="text" id="newFirstName" class="form-input" placeholder="ex: Karim" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input type="text" id="newLastName" class="form-input" placeholder="ex: Meziane" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Numéro d'Identification National (NIN)</label>
+            <input type="text" id="newNIN" class="form-input" placeholder="18 chiffres" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input type="tel" id="newPhone" class="form-input" placeholder="ex: 0550123456" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse e-mail (sert d'identifiant)</label>
+            <input type="email" id="newEmail" class="form-input" placeholder="client@domaine.dz" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Versement initial à l'ouverture (DA)</label>
+            <input type="number" id="newInitialDeposit" class="form-input" placeholder="ex: 10000" min="0" step="500" value="5000">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label class="form-label">Adresse de résidence (Wilaya / Commune)</label>
+          <input type="text" id="newAddress" class="form-input" placeholder="ex: Alger Centre" value="Alger">
+        </div>
+        <button type="submit" class="btn-submit" style="background: var(--gold-deep); color: white; padding: 14px 28px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 12px;">
+          Créer le client & ouvrir le compte courant
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. ONGLET REGISTRE DES CLIENTS -->
+    <section id="tab-clients-list" style="display: none;">
+      <div style="background: white; border-radius: 16px; border: 1px solid var(--border-delicate); overflow: hidden;">
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Téléphone</th>
+              <th>Numéro de Compte</th>
+              <th>Type</th>
+              <th>Solde Actuel (DA)</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 20px;">Chargement du registre...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showMsg(text, isSuccess) {
+      const el = document.getElementById('operationAlert');
+      el.style.display = 'block';
+      el.style.background = isSuccess ? '#dcfce7' : '#fee2e2';
+      el.style.color = isSuccess ? '#166534' : '#991b1b';
+      el.textContent = text;
+      setTimeout(() => { el.style.display = 'none'; }, 6000);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-guichet').style.display = 'none';
+      document.getElementById('tab-new-client').style.display = 'none';
+      document.getElementById('tab-clients-list').style.display = 'none';
+      document.getElementById(tabId).style.display = 'block';
+      if (tabId === 'tab-clients-list') loadClients();
+    }
+
+    async function initEmployee() {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (!data.success || (data.user.role !== 'employee' && data.user.role !== 'admin')) {
+          window.location.href = '/';
+          return;
+        }
+        loadClients();
+      } catch (err) {
+        window.location.href = '/';
+      }
+    }
+
+    async function loadClients() {
+      try {
+        const res = await fetch('/api/employee/clients');
+        const data = await res.json();
+        if (data.success) {
+          const tbody = document.getElementById('clientsTableBody');
+          tbody.innerHTML = '';
+          if (data.clients.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Aucun client enregistré.</td></tr>';
+            return;
+          }
+          data.clients.forEach(c => {
+            const acc = c.accounts[0] || { accountNumber: 'Aucun', type: '-', balance: 0, status: 'inactif' };
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${c.name}</strong><br><small style="color:#64748b;">${c.email}</small></td>
+              <td>${c.phone}</td>
+              <td><code style="background:#f1eee5; padding:4px 8px; border-radius:6px; font-weight:700;">${acc.accountNumber}</code></td>
+              <td><span class="badge-role">${acc.type.toUpperCase()}</span></td>
+              <td><strong style="color:var(--emerald-deep); font-size:15px;">${Number(acc.balance).toLocaleString('fr-FR', {minimumFractionDigits: 2})} DA</strong></td>
+              <td><span class="${acc.status === 'active' ? 'badge-active' : 'badge-suspended'}">${acc.status === 'active' ? 'Actif' : 'Suspendu'}</span></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        console.error('Erreur chargement clients :', err);
+      }
+    }
+
+    async function handleDeposit(e) {
+      e.preventDefault();
+      const accountNumber = document.getElementById('depAccount').value.trim();
+      const amount = document.getElementById('depAmount').value;
+
+      try {
+        const res = await fetch('/api/employee/deposit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accountNumber, amount })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showMsg(` Dépôt réussi ! Nouveau solde : ${Number(data.newBalance).toLocaleString('fr-FR')} DA (Réf : ${data.reference})`, true);
+          document.getElementById('depositForm').reset();
+          loadClients();
+        } else {
+          showMsg(data.message, false);
+        }
+      } catch (err) {
+        showMsg('Erreur de communication avec le serveur.', false);
+      }
+    }
+
+    async function handleWithdraw(e) {
+      e.preventDefault();
+      const accountNumber = document.getElementById('withAccount').value.trim();
+      const amount = document.getElementById('withAmount').value;
+
+      try {
+        const res = await fetch('/api/employee/withdraw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accountNumber, amount })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showMsg(`Retrait validé ! Nouveau solde : ${Number(data.newBalance).toLocaleString('fr-FR')} DA (Réf : ${data.reference})`, true);
+          document.getElementById('withdrawForm').reset();
+          loadClients();
+        } else {
+          showMsg(data.message, false);
+        }
+      } catch (err) {
+        showMsg('Erreur de communication avec le serveur.', false);
+      }
+    }
+
+    async function handleCreateClient(e) {
+      e.preventDefault();
+      const payload = {
+        firstName: document.getElementById('newFirstName').value.trim(),
+        lastName: document.getElementById('newLastName').value.trim(),
+        nationalId: document.getElementById('newNIN').value.trim(),
+        phone: document.getElementById('newPhone').value.trim(),
+        email: document.getElementById('newEmail').value.trim(),
+        address: document.getElementById('newAddress').value.trim(),
+        initialDeposit: document.getElementById('newInitialDeposit').value
+      };
+
+      try {
+        const res = await fetch('/api/employee/clients', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showMsg(`🎉 Client créé avec succès ! Numéro de compte ITHMAR : ${data.accountNumber}`, true);
+          document.getElementById('createClientForm').reset();
+          loadClients();
+        } else {
+          showMsg(data.message, false);
+        }
+      } catch (err) {
+        showMsg('Erreur lors de la création du client.', false);
+      }
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    }
+
+    window.onload = initEmployee;
+  </script>
+</body>
+</html>
