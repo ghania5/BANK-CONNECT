@@ -1,6 +1,6 @@
 # 🏦 BANK CONNECT • ITHMAR (إثمار)
 > Plateforme Bancaire Numérique Moderne — Projet Universitaire Individuel  
-> **Auteur :** Ghania Beldjouher  
+> **Auteur :** Ghania Beldjouher  Bousta Aya
 > **Technologies :** Node.js • Express • MySQL (XAMPP) • HTML5 / CSS3 / Vanilla JS • Jest  
 
 ---
